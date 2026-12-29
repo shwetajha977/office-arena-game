@@ -6,7 +6,7 @@ Office Arena is a mobile-friendly multiplayer office quiz game designed to bring
 
 ## 🚀 Live Demo
 
-**Play Office Arena:** [RENDER DEPLOYMENT URL]
+**Play Office Arena:** https://office-arena-game.onrender.com
 
 The application is hosted on Render. Anyone with the public deployment link can access the game.
 
