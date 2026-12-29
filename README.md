@@ -135,9 +135,10 @@ office-arena-game/
 
 AI & Software Developer
 
-- Email: 21f2001336@ds.study.iitm.ac.in
+- Email: shwetajha977@gmail.com
 - Phone: +91 8810637251
 - GitHub: https://github.com/shwetajha977
+- Linkedin: www.linkedin.com/in/shwetajha21/ 
 
 ---
 
