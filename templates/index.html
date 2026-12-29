@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Office Arena — Team Quiz</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="/">⚡OFFICE ARENA</a><span class="tag">THE OFFICE GAME NIGHT</span></header>
+    <section id="home" class="panel hero">
+      <div class="eyebrow">A LITTLE FRIENDLY COMPETITION</div>
+      <h1>Make your<br><em>break legendary.</em></h1>
+      <p class="sub">Quick-fire quiz battles for your team. One room, one code, everyone plays from their phone.</p>
+      <div class="home-grid">
+        <div class="action-card"><div class="card-icon">✦</div><h2>Host a game</h2><p>Create a room and invite your team.</p><input id="hostName" maxlength="18" placeholder="Your nickname" value="Host"><button id="createBtn" class="primary">Create room <span>↗</span></button></div>
+        <div class="action-card"><div class="card-icon">⌁</div><h2>Join a game</h2><p>Have a room code? Jump right in.</p><input id="roomCode" maxlength="6" placeholder="6-digit room code" class="code-input"><input id="joinName" maxlength="18" placeholder="Your nickname"><button id="joinBtn" class="secondary">Join room <span>→</span></button></div>
+      </div>
+      <div class="footnote">5 rounds · 100 points per correct answer · Up to 80 players</div>
+    </section>
+
+    <section id="game" class="panel hidden">
+      <div class="game-head"><div><div class="eyebrow">YOUR GAME ROOM</div><h1 id="roomTitle">ROOM <em>------</em></h1></div><div class="room-code"><small>SHARE THIS CODE</small><strong id="codeDisplay">------</strong><button id="copyCode" class="copy">Copy</button></div></div>
+      <div id="lobby" class="lobby"><div class="waiting"><div class="pulse"></div><h2>Waiting for your crew…</h2><p>Share the room code so everyone can join.</p></div><div class="players-wrap"><div class="section-label">PLAYERS <span id="playerCount">0</span></div><div id="players" class="players"></div></div><button id="startBtn" class="primary wide hidden">Start the game ↗</button><p id="hostHint" class="hint">The host will start the game when everyone is in.</p></div>
+      <div id="quiz" class="hidden"><div class="quiz-meta"><span id="roundLabel">ROUND 1 / 5</span><span id="answeredLabel">0 answered</span></div><div class="progress"><span id="progressBar"></span></div><h2 id="questionText" class="question"></h2><div id="options" class="options"></div><p id="answerFeedback" class="feedback"></p><button id="nextBtn" class="primary wide hidden">Next round →</button></div>
+      <div id="results" class="hidden"><div class="eyebrow">THAT'S A WRAP</div><h2 class="question">The office <em>champions.</em></h2><div id="finalBoard" class="leaderboard"></div><button class="secondary wide" onclick="location.href='/'">Play another game ↗</button></div>
+    </section>
+    <div id="toast" class="toast hidden"></div>
+    <footer>BUILT FOR TEAM SPIRIT <span>✳</span> POWERED BY GOOD VIBES</footer>
+  </main>
+  <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body></html>
